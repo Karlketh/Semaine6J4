@@ -1,32 +1,50 @@
 /*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
  *= require_tree .
  *= require_self
  */
+
 body {
   background-color: #f4f6f9;
   font-family: 'Arial', sans-serif;
 }
 
-h1 {
+h1, h2 {
   font-weight: bold;
   color: #2c3e50;
 }
 
 .card {
   border-radius: 12px;
+  border: none;
+}
+
+.card-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
 }
 
 .navbar {
   font-weight: 500;
+}
+
+.navbar-brand {
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+.alert {
+  border-radius: 10px;
+}
+
+.badge {
+  font-size: 0.8rem;
 }

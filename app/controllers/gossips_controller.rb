@@ -13,16 +13,68 @@ class GossipsController < ApplicationController
   end
 
   def create
-    anonymous = User.find_by(email: "anonymous@bigproject.com")
-    @gossip = Gossip.new(title: params[:title], content: params[:content], user: anonymous)
+
+    anonymous_user = User.find_by(first_name: "Mira")
+
+    @gossip = Gossip.new(gossip_params)
+    @gossip.user = anonymous_user
 
     if @gossip.save
-      flash[:notice] = "Le potin \"#{@gossip.title}\" a bien été créé !"
-      redirect_to gossips_path
+
+      flash[:success] = "Le gossip a été créé avec succès !"
+
+      redirect_to gossip_path(@gossip)
+
     else
-      flash.now[:alert] = @gossip.errors.full_messages.join(", ")
+
+      flash.now[:danger] = "Erreur lors de la création du gossip"
+
       render :new, status: :unprocessable_entity
+
     end
+
+  end
+
+  def edit
+    @gossip = Gossip.find(params[:id])
+  end
+
+  def update
+
+    @gossip = Gossip.find(params[:id])
+
+    if @gossip.update(gossip_params)
+
+      flash[:success] = "Le gossip a été modifié avec succès !"
+
+      redirect_to gossip_path(@gossip)
+
+    else
+
+      flash.now[:danger] = "Erreur lors de la modification du gossip"
+
+      render :edit, status: :unprocessable_entity
+
+    end
+
+  end
+
+  def destroy
+
+  @gossip = Gossip.find(params[:id])
+
+  @gossip.destroy
+
+  flash[:success] = "Le gossip a été supprimé avec succès !"
+
+  redirect_to root_path
+
+end
+
+  private
+
+  def gossip_params
+    params.require(:gossip).permit(:title, :content)
   end
 
 end
