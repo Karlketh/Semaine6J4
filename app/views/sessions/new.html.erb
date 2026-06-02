@@ -1,0 +1,36 @@
+<div class="container mt-5" style="max-width: 460px;">
+
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+
+      <h2 class="mb-4 text-center">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Connexion
+      </h2>
+
+      <%= form_tag session_path, method: :post do %>
+
+        <div class="mb-3">
+          <%= label_tag :email, "Adresse e-mail", class: "form-label fw-semibold" %>
+          <%= email_field_tag :email, params[:email], class: "form-control", placeholder: "vous@exemple.com", autofocus: true %>
+        </div>
+
+        <div class="mb-4">
+          <%= label_tag :password, "Mot de passe", class: "form-label fw-semibold" %>
+          <%= password_field_tag :password, nil, class: "form-control", placeholder: "Au moins 6 caractères" %>
+        </div>
+
+        <%= submit_tag "Se connecter", class: "btn btn-primary w-100" %>
+
+      <% end %>
+
+      <hr class="my-3">
+
+      <p class="text-center mb-0 small">
+        Pas encore de compte ?
+        <%= link_to "S'inscrire", new_user_path, class: "fw-semibold" %>
+      </p>
+
+    </div>
+  </div>
+
+</div>
